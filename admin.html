@@ -27,7 +27,6 @@ if(sb){
     const recoveryLink=urlParams.get('type')==='recovery'||hashParams.get('type')==='recovery';
     const {data:{session}}=await sb.auth.getSession();
     if(recoveryLink && session) showRecoveryForm();
-    else if(session) await verifyAdmin();
   })();
 }
 $('saveNewPassword').onclick=async()=>{
